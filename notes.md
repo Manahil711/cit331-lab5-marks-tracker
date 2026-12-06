@@ -38,3 +38,12 @@ Sorting without copying (`records` instead of `[...records]`) mutates the origin
 ## Validation
 
 Anchors (`^` and `$`) ensure the entire input matches the course code format rather than allowing extra invalid characters before or after a valid substring (such as `123CIT331`).
+## Storage and security
+
+1. **Why did the hostile record not appear?**
+   `loadRecords()` filters every loaded item through `isValidRecord()`, which runs `validateRecord()` and rejected the malicious `<img ...>` course code because it failed the course regex.
+2. **Which two defences protected you?**
+   Validating all data on load (`isValidRecord`) blocked invalid records from entering the app, and rendering text with `textContent` instead of `innerHTML` ensured any special characters would display as plain text rather than executing HTML/JavaScript.
+3. **Why is validating on the client alone never enough?**
+   Anyone can bypass browser JavaScript by editing `localStorage`, using DevTools, or sending direct requests to a server, 
+   so a real backend must always re-validate every input on the server side.
