@@ -32,3 +32,6 @@ Function declarations (`percent`) are hoisted completely and can be called befor
    `SyntaxError`.
 5. **`localStorage` can only keep text. How do `JSON.stringify` and `JSON.parse` solve this?**
    `JSON.stringify()` converts JavaScript objects or arrays into a JSON text string for saving in `localStorage`, and `JSON.parse()` converts that saved text string back into usable JavaScript objects or arrays when loading.
+   ## Sorting
+
+Sorting without copying (`records` instead of `[...records]`) mutates the original `records` array in place, so changing the view order permanently alters the underlying data.
