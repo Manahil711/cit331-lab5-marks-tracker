@@ -70,6 +70,7 @@ function repeat(times, action) {
 repeat(3, (i) => show("D" + (i + 1), "round " + i));
 
 setTimeout(() => show("D4", "this runs later"), 1000);
+ HEAD
 show("D5", "this runs first");
 // ---------- E. Objects ----------
 const record = {
