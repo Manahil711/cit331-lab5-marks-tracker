@@ -154,8 +154,6 @@ form.addEventListener("submit", (event) => {
   formMessage.textContent = "Record added.";
   render();
 });
-
-
 // ===== TASK 6: storage and data tools go below this line =====
 
 
