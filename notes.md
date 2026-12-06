@@ -35,3 +35,6 @@ Function declarations (`percent`) are hoisted completely and can be called befor
    ## Sorting
 
 Sorting without copying (`records` instead of `[...records]`) mutates the original `records` array in place, so changing the view order permanently alters the underlying data.
+## Validation
+
+Anchors (`^` and `$`) ensure the entire input matches the course code format rather than allowing extra invalid characters before or after a valid substring (such as `123CIT331`).
