@@ -47,3 +47,10 @@ Anchors (`^` and `$`) ensure the entire input matches the course code format rat
 3. **Why is validating on the client alone never enough?**
    Anyone can bypass browser JavaScript by editing `localStorage`, using DevTools, or sending direct requests to a server, 
    so a real backend must always re-validate every input on the server side.
+   ## Bug Hunt (Task 7)
+
+1. **Bug 1 (`sumScores`):** Strings `"10"`, `"20"`, `"30"` were concatenated into `"0102030"` instead of added. Fixed by wrapping `s` with `Number(s)`.
+2. **Bug 2 (`passing`):** The curly braces `{ s >= 50 }` lacked a `return` statement, so `filter` always received `undefined` (falsy). Fixed by adding `return`.
+3. **Bug 3 (`bestScore`):** On an empty array `[]`, `scores[0]` was `undefined`. Fixed by returning `null` early when `scores.length === 0`.
+4. **Bug 4 (`describe`):** Arrow function `() => ...` did not bind `this` to `student`, making `this.name` `undefined`. Fixed using method shorthand `describe() { ... }`.
+5. **Bug 5 (`sorted`):** `.sort()` mutated `original` in place. Fixed by copying first with `[...original].sort(...)`.
